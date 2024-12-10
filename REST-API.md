@@ -214,7 +214,7 @@ All error responses follow a standard format:
 ```json
 {
   "error": "description of the error",
-  "status_code": <http_status_code>
+  "status_code": "<http_status_code>"
 }
 ```
 
