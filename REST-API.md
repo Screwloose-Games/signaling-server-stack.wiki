@@ -19,7 +19,7 @@
 
 ---
 
-### **2. Lobby Management**
+## **Lobby Management**
 #### **Create Lobby**
 - **Endpoint**: `POST /api/lobbies`
 - **Description**: Create a new lobby for a game.
