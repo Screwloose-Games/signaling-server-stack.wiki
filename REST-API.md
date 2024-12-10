@@ -25,7 +25,7 @@ Authenticate a user and retrieve a token for subsequent requests.
 
 ---
 
-## **Lobby Management**
+## **Lobbies**
 
 ### **POST /api/lobbies**
 Create a new lobby for a specific game.
