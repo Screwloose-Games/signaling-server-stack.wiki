@@ -20,6 +20,13 @@ Authenticate a user and retrieve a token for subsequent requests.
 }
 ```
 
+#### Example cURL
+```bash
+curl -X POST http://localhost:3000/api/v1/auth/login \
+     -H "Content-Type: application/json" \
+     -d '{"username": "player123", "password": "password"}'
+```
+
 #### Notes
 - Use the returned token in the `Authorization` header for all subsequent API calls.
 
@@ -50,6 +57,14 @@ Create a new lobby for a specific game.
 }
 ```
 
+#### Example cURL
+```bash
+curl -X POST http://localhost:3000/api/v1/lobbies \
+     -H "Content-Type: application/json" \
+     -H "Authorization: Bearer your_access_token_here" \
+     -d '{"game_id": "game123", "lobby_name": "Fun Lobby", "max_players": 4}'
+```
+
 ---
 
 ### **GET /api/lobbies**
@@ -71,6 +86,12 @@ Retrieve a list of public lobbies for a specific game.
 ]
 ```
 
+#### Example cURL
+```bash
+curl -X GET "http://localhost:3000/api/v1/lobbies?game_id=game123" \
+     -H "Authorization: Bearer your_access_token_here"
+```
+
 ---
 
 ### **GET /api/lobbies/{lobby_id}**
@@ -87,6 +108,12 @@ Retrieve detailed information about a specific lobby.
 }
 ```
 
+#### Example cURL
+```bash
+curl -X GET http://localhost:3000/api/v1/lobbies/lobby123 \
+     -H "Authorization: Bearer your_access_token_here"
+```
+
 ---
 
 ### **POST /api/lobbies/{lobby_id}/join**
@@ -99,6 +126,12 @@ Join an existing lobby.
   "lobby_id": "lobby123",
   "current_players": ["player123", "player456"]
 }
+```
+
+#### Example cURL
+```bash
+curl -X POST http://localhost:3000/api/v1/lobbies/lobby123/join \
+     -H "Authorization: Bearer your_access_token_here"
 ```
 
 ---
@@ -114,6 +147,12 @@ Leave a lobby.
 }
 ```
 
+#### Example cURL
+```bash
+curl -X POST http://localhost:3000/api/v1/lobbies/lobby123/leave \
+     -H "Authorization: Bearer your_access_token_here"
+```
+
 ---
 
 ### **DELETE /api/lobbies/{lobby_id}**
@@ -124,6 +163,12 @@ Delete a lobby. Only the host can delete the lobby.
 {
   "message": "Lobby deleted successfully"
 }
+```
+
+#### Example cURL
+```bash
+curl -X DELETE http://localhost:3000/api/v1/lobbies/lobby123 \
+     -H "Authorization: Bearer your_access_token_here"
 ```
 
 ---
@@ -139,6 +184,12 @@ Start the game session for all players in the lobby. Only the host can initiate 
   "message": "Game started successfully",
   "players_in_game": ["player123", "player456"]
 }
+```
+
+#### Example cURL
+```bash
+curl -X POST http://localhost:3000/api/v1/lobbies/lobby123/start \
+     -H "Authorization: Bearer your_access_token_here"
 ```
 
 ---
@@ -188,4 +239,4 @@ All error responses follow a standard format:
     "error": "Lobby is full",
     "status_code": 403
   }
-  ```
+  ``` 
